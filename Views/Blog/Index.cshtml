@@ -1,0 +1,62 @@
+@model IEnumerable<ClockProj.Models.BlogPost>
+
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<div class="py-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-9 col-lg-10">
+
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
+                <div>
+                    <h1 class="h2 mb-1">ClockProj blog</h1>
+                    <p class="text-muted mb-0">Short articles about time, focus and how to use this demo app.</p>
+                </div>
+                <span class="badge bg-dark-subtle text-dark border small">
+                    Simple demo blog · In-memory posts
+                </span>
+            </div>
+
+            @foreach (var post in Model)
+            {
+                <article class="card border-0 shadow-sm mb-3">
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <div class="small text-muted">
+                                <span class="me-2">@post.PublishedAt.ToLocalTime().ToString("MMM dd, yyyy")</span>
+                                <span class="badge bg-secondary">@post.Category</span>
+                            </div>
+                            <div class="small text-muted">
+                                by @post.Author
+                            </div>
+                        </div>
+
+                        <h2 class="h4">
+                            <a asp-controller="Blog" asp-action="Details" asp-route-slug="@post.Slug" class="link-dark text-decoration-none">
+                                @post.Title
+                            </a>
+                        </h2>
+
+                        <p class="mt-2 mb-3 text-muted">
+                            @post.Summary
+                        </p>
+
+                        <a asp-controller="Blog" asp-action="Details" asp-route-slug="@post.Slug" class="btn btn-outline-primary btn-sm">
+                            Read article
+                        </a>
+                    </div>
+                </article>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info mt-4">
+                    There are no posts yet. This demo blog keeps its posts in memory only.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-9">
+
+            <!-- Hero -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+
+                        <div>
+                            <h1 class="display-5 fw-semibold mb-2">Welcome to ClockProj</h1>
+                            <p class="lead text-muted mb-3">
+                                A clean dashboard for world time, time differences, and a handy stopwatch — all in one place.
+                            </p>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <a asp-controller="Time" asp-action="Index" class="btn btn-primary btn-lg">
+                                    Open world time dashboard
+                                </a>
+                                <a asp-controller="Time" asp-action="Index" asp-fragment="stopwatch" class="btn btn-outline-secondary btn-lg">
+                                    Jump to stopwatch
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-md-end">
+                            <div class="border rounded-4 px-4 py-3 bg-light">
+                                <div class="fw-semibold text-muted small mb-1">Local time now</div>
+                                <div id="homeClock" class="display-6 fw-bold"></div>
+                            </div>
+                            <div class="mt-2 text-muted small">
+                                Updates every second in your browser.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">World time</h5>
+                            <p class="card-text text-muted small">
+                                See the current time in Pakistan, Canada, and the USA side by side.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Time differences</h5>
+                            <p class="card-text text-muted small">
+                                Quickly compare time zone differences to plan meetings or calls.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Stopwatch</h5>
+                            <p class="card-text text-muted small">
+                                Lightweight in-browser stopwatch with start, stop, and reset via a nice popup.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function formatHomeTime(date) {
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        function initHomeClock() {
+            const el = document.getElementById('homeClock');
+            if (!el) return;
+
+            const update = () => {
+                el.textContent = formatHomeTime(new Date());
+            };
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        document.addEventListener('DOMContentLoaded', initHomeClock);
+    </script>
+}
